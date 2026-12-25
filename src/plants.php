@@ -80,8 +80,23 @@ function updatePlant(PDO $pdo, int $id, array $data): bool
 
 function deletePlant(PDO $pdo, int $id): bool
 {
-    $stmt = $pdo->prepare('DELETE FROM plant WHERE id = :id');
-    $stmt->execute(['id' => $id]);
+    $pdo->beginTransaction();
 
-    return $stmt->rowCount() > 0;
+    try {
+        $deleteLinks = $pdo->prepare('DELETE FROM supplier_plant WHERE plant_id = :id');
+        $deleteLinks->execute(['id' => $id]);
+
+        $deletePlantStmt = $pdo->prepare('DELETE FROM plant WHERE id = :id');
+        $deletePlantStmt->execute(['id' => $id]);
+
+        $deleted = $deletePlantStmt->rowCount() > 0;
+        $pdo->commit();
+
+        return $deleted;
+    } catch (PDOException) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw;
+    }
 }

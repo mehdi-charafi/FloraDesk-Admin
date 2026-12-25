@@ -35,24 +35,24 @@ $activePage = 'dashboard';
           <p class="px-3 pb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Espace de travail</p>
           <a
             href="index.php"
-            <?= $activePage === 'dashboard' ? 'aria-current="page"' : '' ?>
-            class="mb-1 flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition <?= $activePage === 'dashboard' ? 'bg-emerald-50 text-emerald-800' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' ?>"
+            
+            class="mb-1 flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition text-slate-600 hover:bg-slate-50 hover:text-slate-900"
           >
             <svg viewBox="0 0 24 24" fill="none" class="size-5" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7" /></svg>
             Tableau de bord
           </a>
           <a
             href="index.php#inventory"
-            <?= $activePage === 'plants' ? 'aria-current="page"' : '' ?>
-            class="mb-1 flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition <?= $activePage === 'plants' ? 'bg-emerald-50 text-emerald-800' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' ?>"
+            
+            class="mb-1 flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition text-slate-600 hover:bg-slate-50 hover:text-slate-900"
           >
             <svg viewBox="0 0 24 24" fill="none" class="size-5" aria-hidden="true"><path d="m4 7 8-4 8 4v10l-8 4-8-4V7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /><path d="m4.5 7.5 7.5 4 7.5-4M12 12v8.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></svg>
             Inventaire
           </a>
           <a
             href="commandes.php"
-            <?= $activePage === 'orders' ? 'aria-current="page"' : '' ?>
-            class="mb-1 flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition <?= $activePage === 'orders' ? 'bg-emerald-50 text-emerald-800' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' ?>"
+            
+            class="mb-1 flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition text-slate-600 hover:bg-slate-50 hover:text-slate-900"
           >
             <svg viewBox="0 0 24 24" fill="none" class="size-5" aria-hidden="true"><path d="M7 3.5h10v17H7zM7 7h10M10 17h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
             Commandes

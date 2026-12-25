@@ -95,7 +95,6 @@ require_once __DIR__ . '/../includes/header.php';
       <?php foreach ($plants as $p): ?>
         <?php
           $id = (int) ($p['id'] ?? 0);
-          // Map English DB columns first, falling back to French aliases if present
           $name = (string) ($p['name'] ?? $p['nom'] ?? '');
           $categoryName = (string) ($p['category_name'] ?? $p['category'] ?? $p['categorie_nom'] ?? 'Uncategorized');
           $stock = (int) ($p['stock'] ?? $p['quantity'] ?? 0);
