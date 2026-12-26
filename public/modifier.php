@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../src/plants.php';
+require_once __DIR__ . '/../src/flash.php';
 
 $pdo = getDbConnection();
 
@@ -75,6 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'stock'           => $stock,
                 'alert_threshold' => $threshold,
             ]);
+            setFlash('success', 'Plante mise à jour avec succès.');
             header('Location: index.php?updated=1');
             exit;
         } catch (PDOException) {

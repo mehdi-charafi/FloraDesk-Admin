@@ -3,8 +3,9 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../src/plants.php';
+require_once __DIR__ . '/../src/flash.php';
 
-if ($_SERVER['REQUIST_METHOD'] !== 'POST') {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: index.php');
     exit;
 }
@@ -21,11 +22,18 @@ $pdo = getDbConnection();
 
 try {
     $deleted = deletePlant($pdo, $id);
-    $status = $deleted ? 'deleted=1' : 'error=not_found';
-    header("Location: index.php{$status}");
-    exit;
+    if ($deleted) {
+        setFlash('success', 'Plante supprimée.');
+    } else {
+        setFlash('error', 'Plante introuvable.');
+    }
 } catch (PDOException $e) {
-    $status = $e-> getCode() === '23000' ? 'error=in_use' : 'error=delete_failed';
-    header("Location: index.php{$status}");
-    exit;
+    if ($e->getCode() === '23000') {
+        setFlash('error', 'Impossible de supprimer cette plante : elle a déjà été commandée.');
+    } else {
+        setFlash('error', 'Erreur lors de la suppression.');
+    }
 }
+
+header('Location: index.php');
+exit;

@@ -93,10 +93,10 @@ function deletePlant(PDO $pdo, int $id): bool
         $pdo->commit();
 
         return $deleted;
-    } catch (PDOException) {
+    } catch (PDOException $e) {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
         }
-        throw;
+        throw $e;
     }
 }

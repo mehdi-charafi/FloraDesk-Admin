@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../src/plants.php';
+require_once __DIR__ . '/../src/flash.php';
 
 $pdo = getDbConnection();
 $plants = getAllPlants($pdo);
@@ -19,9 +20,21 @@ foreach ($plants as $plantRow) {
 
 $pageTitle = 'FloraDesk — Tableau de bord';
 $activePage = 'dashboard';
-
+$flash = consumeFlash();
 require_once __DIR__ . '/../includes/header.php';
 ?>
+
+<?php if ($flash !== null): ?>
+  <?php
+  $isError = ($flash['type'] ?? '') === 'error';
+  $classes = $isError
+  ? 'border-red-200 bg-red-50 text-red-800' 
+  : 'border-emerald-200 bg-emerald-50 text-emerald-800';
+  ?>
+<div role="status" class="mb-6 rounded-xl border px-4 py-3 text-sm font-medium <?= $classes ?>">
+  <?= htmlspecialchars((string) ($flash['message'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
+</div>
+  <?php endif; ?>
 
 <section aria-labelledby="page-title" class="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
   <div>
