@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-function getAllPlants(PDO $pdo): array
+function getAllPlants(PDO $pdo, ?int $categoryId = null, string $search = ''): array
 {
-    $sql = <<<'SQL'
+    $sql = '
         SELECT
             p.id,
             p.name,
@@ -13,10 +13,31 @@ function getAllPlants(PDO $pdo): array
             c.name AS category_name
         FROM plant p
         INNER JOIN category c ON c.id = p.category_id
-        ORDER BY p.name ASC
-    SQL;
+    ';
 
-    return $pdo->query($sql)->fetchAll();
+    $conditions = [];
+    $params = [];
+
+    if ($categoryId !== null) {
+        $conditions[] = 'p.category_id = :category_id';
+        $params['category_id'] = $categoryId;
+    }
+
+    $trimmedSearch = trim($search);
+    if ($trimmedSearch !== '') {
+       $conditions[] = 'p.name LIKE :search';
+       $params['search'] = '%' . $trimmedSearch . '%';
+    }
+
+    if ($conditions !== []) {
+        $sql .= ' WHERE ' . implode(' AND ', $conditions);
+    }
+    $sql .= ' ORDER BY p.name ASC';
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+
+    return $stmt->fetchAll();
 }
 
 function getAllCategories(PDO $pdo): array

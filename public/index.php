@@ -6,11 +6,21 @@ require_once __DIR__ . '/../src/plants.php';
 require_once __DIR__ . '/../src/flash.php';
 
 $pdo = getDbConnection();
-$plants = getAllPlants($pdo);
+$categories = getAllCategories($pdo);
+
+$categoryId = filter_input(INPUT_GET, 'category_id', FILTER_VALIDATE_INT, [
+  'options' => ['min_range' => 1],
+]);
+$selectedCategoryId = $categoryId ?: null;
+
+$searchQuery = trim((string) ($_GET['q'] ?? ''));
+
+$plants = getAllPlants($pdo, $selectedCategoryId, $searchQuery);
 
 $totalRefs = count($plants);
 $totalUnits = 0;
 $totalValue = 0.0;
+
 foreach ($plants as $plantRow) {
   $qty = (int) ($plantRow['stock'] ?? $plantRow['quantity'] ?? 0);
   $unitPrice = (float) ($plantRow['price'] ?? $plantRow['prix'] ?? 0);
@@ -97,6 +107,36 @@ require_once __DIR__ . '/../includes/header.php';
       <p class="mt-1 text-sm text-slate-500">Retrouvez et gérez toutes vos variétés.</p>
     </div>
   </div>
+
+  <form method="get" action="index.php" class="mb-6 flex flex-wrap gap-3">
+  <select name="category_id" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm">
+    <option value="">Toutes les catégories</option>
+    <?php foreach ($categories as $cat): ?>
+      <?php $catId = (int) $cat['id']; ?>
+      <option value="<?= $catId ?>" <?= $selectedCategoryId === $catId ? 'selected' : '' ?>>
+        <?= htmlspecialchars((string) $cat['name'], ENT_QUOTES, 'UTF-8') ?>
+      </option>
+    <?php endforeach; ?>
+  </select>
+
+  <input
+    type="search"
+    name="q"
+    value="<?= htmlspecialchars($searchQuery, ENT_QUOTES, 'UTF-8') ?>"
+    placeholder="Rechercher une plante..."
+    class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
+  />
+
+  <button type="submit" class="rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white">
+    Filtrer
+  </button>
+
+  <?php if ($selectedCategoryId !== null || $searchQuery !== ''): ?>
+    <a href="index.php" class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700">
+      Réinitialiser
+    </a>
+  <?php endif; ?>
+</form>
 
   <?php if (empty($plants)): ?>
     <div class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
